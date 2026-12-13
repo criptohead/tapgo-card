@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0B0F19" />
+  <title>TapGo | Fredy Cabezas — Apps Web QR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0B0F19;
+      --card: #131A2B;
+      --card-border: rgba(255, 255, 255, 0.08);
+      --primary: #F97316;
+      --primary-hover: #EA580C;
+      --accent: #10B981;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 20px 16px 40px;
+      background-image: 
+        radial-gradient(circle at 15% 10%, rgba(249, 115, 22, 0.14), transparent 35%),
+        radial-gradient(circle at 85% 80%, rgba(16, 185, 129, 0.10), transparent 35%);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Header Card */
+    .hero-card {
+      background: linear-gradient(145deg, #161F33 0%, #0F1524 100%);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 28px 22px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(249, 115, 22, 0.14);
+      border: 1px solid rgba(249, 115, 22, 0.35);
+      color: #FDBA74;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      letter-spacing: 0.4px;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #F97316, #EA580C);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(249, 115, 22, 0.35);
+    }
+
+    .brand-name {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.8px;
+    }
+
+    .brand-name span {
+      color: var(--primary);
+    }
+
+    .tagline {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .bio {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .founder-pill {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+    }
+
+    .founder-info strong {
+      display: block;
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    .founder-info span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Action Buttons */
+    .btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #F97316, #EA580C);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(249, 115, 22, 0.3);
+    }
+
+    .btn-whatsapp {
+      background: #10B981;
+      color: #052E16;
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25);
+    }
+
+    .btn-full {
+      grid-column: span 2;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid var(--card-border);
+    }
+
+    /* Section Cards */
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 20px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Demos */
+    .demo-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .demo-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--card-border);
+      padding: 14px;
+      border-radius: 16px;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.2s;
+    }
+
+    .demo-item:hover {
+      border-color: rgba(249, 115, 22, 0.5);
+    }
+
+    .demo-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .demo-emoji {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(249, 115, 22, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .demo-text strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 2px;
+    }
+
+    .demo-text span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .demo-arrow {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      background: rgba(249, 115, 22, 0.12);
+      padding: 6px 10px;
+      border-radius: 10px;
+    }
+
+    /* Features */
+    .feature-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .feature {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .feature-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .feature strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+
+    .feature p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* Plans */
+    .plan-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .plan-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .plan-box.featured {
+      border-color: rgba(249, 115, 22, 0.45);
+      background: rgba(249, 115, 22, 0.06);
+    }
+
+    .plan-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .plan-box h4 {
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    .plan-box p {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* Modal QR */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(6px);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #161F33;
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 24px;
+      text-align: center;
+      max-width: 340px;
+      width: 100%;
+    }
+
+    .qr-frame {
+      background: #fff;
+      padding: 16px;
+      border-radius: 18px;
+      display: inline-block;
+      margin: 16px 0;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    <!-- TARJETA PRINCIPAL -->
+    <section class="hero-card">
+      <div class="badge">⚡ APPS WEB QR PARA NEGOCIOS</div>
+      
+      <div class="logo-wrap">
+        <div class="logo-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+            <path d="M14 14h3v3h-3z"/>
+            <path d="M18 18h3v3h-3z"/>
+            <path d="M14 20h2"/>
+            <path d="M20 14v2"/>
+          </svg>
+        </div>
+        <h1 class="brand-name">Tap<span>Go</span></h1>
+      </div>
+
+      <p class="tagline">Toca y arranca.</p>
+      <p class="bio">
+        Digitalizamos tu negocio en 48 horas con una App Web QR propia: pedidos y reservas sin filas, billetera prepagada y fidelización automática sin comisiones por venta.
+      </p>
+
+      <div class="founder-pill">
+        <div class="founder-info">
+          <strong id="display-name">Fredy Cabezas</strong>
+          <span id="display-role">Fundador · Apps Web QR & Fidelización</span>
+        </div>
+        <span style="font-size: 12px; color: #10B981; font-weight: 700;">● +57 317 491 9539</span>
+      </div>
+
+      <div class="btn-grid">
+        <button class="btn btn-primary" onclick="downloadVCard()">
+          📲 Guardar Contacto
+        </button>
+        <a id="whatsapp-btn" href="#" target="_blank" class="btn btn-whatsapp">
+          💬 WhatsApp
+        </a>
+        <button class="btn btn-full" onclick="openQRModal()">
+          📷 Mostrar mi Código QR
+        </button>
+      </div>
+    </section>
+
+    <!-- DEMOS EN VIVO -->
+    <section class="section-card">
+      <div class="section-title">
+        <span>Demos Reales en Vivo</span>
+        <span style="color: var(--primary);">Pruébalas ahora</span>
+      </div>
+      <div class="demo-list">
+        <a id="demo-barber" href="https://barber-mafia-demo.vercel.app" target="_blank" class="demo-item">
+          <div class="demo-left">
+            <div class="demo-emoji">💈</div>
+            <div class="demo-text">
+              <strong>Barber Mafia App</strong>
+              <span>Reservas QR, turnos y control de caja</span>
+            </div>
+          </div>
+          <span class="demo-arrow">Abrir →</span>
+        </a>
+
+        <a id="demo-food" href="https://naranja-truck.vercel.app" target="_blank" class="demo-item">
+          <div class="demo-left">
+            <div class="demo-emoji">🍊</div>
+            <div class="demo-text">
+              <strong>Naranja Truck App</strong>
+              <span>Pedidos rápidos, billetera y sellos</span>
+            </div>
+          </div>
+          <span class="demo-arrow">Abrir →</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- QUÉ INCLUYE -->
+    <section class="section-card">
+      <div class="section-title"><span>¿Por qué elegir TapGo?</span></div>
+      <div class="feature-list">
+        <div class="feature">
+          <div class="feature-dot">1</div>
+          <div>
+            <strong>Sin descargas ni comisiones</strong>
+            <p>Tus clientes escanean el QR y entran directo desde el navegador. El 100% de tus ventas es para ti.</p>
+          </div>
+        </div>
+        <div class="feature">
+          <div class="feature-dot">2</div>
+          <div>
+            <strong>Billetera Prepagada & Sellos</strong>
+            <p>Tus clientes recargan saldo por adelantado y ganan premios por recurrencia.</p>
+          </div>
+        </div>
+        <div class="feature">
+          <div class="feature-dot">3</div>
+          <div>
+            <strong>Panel de Control en Tiempo Real</strong>
+            <p>Administra precios, horarios, citas y cierre de caja desde tu propio celular.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODALIDADES -->
+    <section class="section-card">
+      <div class="section-title"><span>Planes para tu Negocio</span></div>
+      <div class="plan-grid">
+        <div class="plan-box">
+          <span class="plan-tag">Pago Único</span>
+          <h4>TapGo Express</h4>
+          <p>App QR con catálogo o reservas, pedidos a WhatsApp y panel de gestión.</p>
+        </div>
+        <div class="plan-box featured">
+          <span class="plan-tag">Más Elegido</span>
+          <h4>TapGo Pro</h4>
+          <p>Todo lo de Express + Billetera digital, sellos de lealtad y soporte prioritario.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      © 2026 TapGo Digital · Fredy Cabezas · Toca y arranca
+    </footer>
+  </main>
+
+  <!-- MODAL PARA MOSTRAR EL QR EN LA CALLE -->
+  <div id="qr-modal" class="modal-backdrop" onclick="closeQRModal(event)">
+    <div class="modal-box">
+      <h3 style="font-size: 18px; margin-bottom: 4px;">Escanea TapGo</h3>
+      <p style="font-size: 13px; color: var(--muted);">Apunta con la cámara de tu celular</p>
+      <div class="qr-frame">
+        <img id="qr-image" src="" alt="Código QR TapGo" width="210" height="210" style="display:block;" />
+      </div>
+      <button class="btn btn-primary" style="width: 100%;" onclick="document.getElementById('qr-modal').classList.remove('active')">
+        Listo
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const CONFIG = {
+      nombreContacto: "Fredy Cabezas - TapGo",
+      tuNombre: "Fredy Cabezas",
+      cargo: "Fundador · Apps Web QR & Fidelización",
+      telefonoIntl: "573174919539",
+      mensajeWhatsApp: "Hola Fredy, escaneé tu tarjeta QR de TapGo y quiero información para crear la app de mi negocio.",
+      urlDemoBarberia: "https://barber-mafia-demo.vercel.app",
+      urlDemoComidas: "https://naranja-truck.vercel.app"
+    };
+
+    document.getElementById("display-name").textContent = CONFIG.tuNombre;
+    document.getElementById("display-role").textContent = CONFIG.cargo;
+    document.getElementById("demo-barber").href = CONFIG.urlDemoBarberia;
+    document.getElementById("demo-food").href = CONFIG.urlDemoComidas;
+    document.getElementById("whatsapp-btn").href = 
+      `https://wa.me/${CONFIG.telefonoIntl}?text=${encodeURIComponent(CONFIG.mensajeWhatsApp)}`;
+
+    function downloadVCard() {
+      const vcard = [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        `N:Cabezas;Fredy;;;`,
+        `FN:${CONFIG.nombreContacto}`,
+        `ORG:TapGo Digital`,
+        `TITLE:${CONFIG.cargo}`,
+        `TEL;TYPE=CELL,VOICE:+${CONFIG.telefonoIntl}`,
+        `URL:${window.location.href}`,
+        "NOTE:Apps Web QR, Billeteras Digitales y Sistemas de Fidelización - Toca y arranca.",
+        "END:VCARD"
+      ].join("\n");
+
+      const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Fredy_Cabezas_TapGo.vcf";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function openQRModal() {
+      const currentUrl = encodeURIComponent(window.location.href);
+      document.getElementById("qr-image").src = 
+        `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${currentUrl}&margin=1`;
+      document.getElementById("qr-modal").classList.add("active");
+    }
+
+    function closeQRModal(e) {
+      if (e.target.id === "qr-modal") {
+        document.getElementById("qr-modal").classList.remove("active");
+      }
+    }
+  </script>
+</body>
+</html>
