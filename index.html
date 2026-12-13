@@ -19,7 +19,7 @@
       --muted: #94A3B8;
     }
 
-- {
+    * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -107,7 +107,7 @@
       letter-spacing: 0.3px;
     }
 
-    /* Avatar 3D Estilo Barber Mafia */
+    /* Avatar 3D */
     .avatar-ring {
       width: 116px;
       height: 116px;
@@ -277,6 +277,7 @@
       align-items: center;
       justify-content: center;
       font-size: 20px;
+      flex-shrink: 0;
     }
 
     .demo-text strong {
@@ -297,6 +298,7 @@
       background: rgba(249, 115, 22, 0.12);
       padding: 6px 10px;
       border-radius: 10px;
+      flex-shrink: 0;
     }
 
     /* Features */
@@ -477,6 +479,17 @@
         <span style="color: var(--primary);">Pruébalas ahora</span>
       </div>
       <div class="demo-list">
+        <a id="demo-restaurante" href="https://sabor-urbano-app.vercel.app" target="_blank" class="demo-item">
+          <div class="demo-left">
+            <div class="demo-emoji">🍽️</div>
+            <div class="demo-text">
+              <strong>Sabor Urbano App</strong>
+              <span>Carta QR, cocina KDS, domicilios y caja</span>
+            </div>
+          </div>
+          <span class="demo-arrow">Abrir →</span>
+        </a>
+
         <a id="demo-barber" href="https://barber-mafia-demo.vercel.app" target="_blank" class="demo-item">
           <div class="demo-left">
             <div class="demo-emoji">💈</div>
@@ -572,12 +585,14 @@
       cargo: "CEO & Fundador · TapGo Digital",
       telefonoIntl: "573174919539",
       mensajeWhatsApp: "Hola Fredy, escaneé tu tarjeta QR de TapGo y quiero información para crear la app de mi negocio.",
+      urlDemoRestaurante: "https://sabor-urbano-app.vercel.app",
       urlDemoBarberia: "https://barber-mafia-demo.vercel.app",
       urlDemoComidas: "https://naranja-truck.vercel.app"
     };
 
     document.getElementById("display-name").textContent = CONFIG.tuNombre;
     document.getElementById("display-role").textContent = CONFIG.cargo;
+    document.getElementById("demo-restaurante").href = CONFIG.urlDemoRestaurante;
     document.getElementById("demo-barber").href = CONFIG.urlDemoBarberia;
     document.getElementById("demo-food").href = CONFIG.urlDemoComidas;
     document.getElementById("whatsapp-btn").href = 
