@@ -52,92 +52,125 @@
       background: linear-gradient(145deg, #161F33 0%, #0F1524 100%);
       border: 1px solid var(--card-border);
       border-radius: 24px;
-      padding: 28px 22px;
+      padding: 26px 22px;
       text-align: center;
       position: relative;
       overflow: hidden;
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
     }
 
-    .badge {
-      display: inline-flex;
+    .top-bar {
+      display: flex;
       align-items: center;
-      gap: 6px;
-      background: rgba(249, 115, 22, 0.14);
-      border: 1px solid rgba(249, 115, 22, 0.35);
-      color: #FDBA74;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 16px;
-      letter-spacing: 0.4px;
+      justify-content: space-between;
+      margin-bottom: 18px;
     }
 
     .logo-wrap {
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin-bottom: 8px;
+      gap: 8px;
     }
 
     .logo-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
       background: linear-gradient(135deg, #F97316, #EA580C);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 8px 20px rgba(249, 115, 22, 0.35);
+      box-shadow: 0 6px 14px rgba(249, 115, 22, 0.35);
     }
 
     .brand-name {
-      font-size: 32px;
+      font-size: 22px;
       font-weight: 800;
-      letter-spacing: -0.8px;
+      letter-spacing: -0.6px;
     }
 
     .brand-name span {
       color: var(--primary);
     }
 
-    .tagline {
-      font-size: 15px;
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(249, 115, 22, 0.14);
+      border: 1px solid rgba(249, 115, 22, 0.35);
+      color: #FDBA74;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.3px;
+    }
+
+    /* Avatar 3D Estilo Barber Mafia */
+    .avatar-ring {
+      width: 116px;
+      height: 116px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      padding: 3.5px;
+      background: linear-gradient(135deg, #F97316 0%, #10B981 100%);
+      box-shadow: 0 12px 28px rgba(249, 115, 22, 0.28);
+      position: relative;
+    }
+
+    .avatar-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 50%;
+      display: block;
+      background-color: #0B0F19;
+    }
+
+    .status-dot {
+      position: absolute;
+      bottom: 4px;
+      right: 6px;
+      width: 18px;
+      height: 18px;
+      background: #10B981;
+      border: 3px solid #12192A;
+      border-radius: 50%;
+    }
+
+    .ceo-name {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      margin-bottom: 2px;
+    }
+
+    .ceo-role {
+      font-size: 13px;
       font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .tagline {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
       color: var(--accent);
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      padding: 4px 12px;
+      border-radius: 999px;
       margin-bottom: 14px;
     }
 
     .bio {
-      font-size: 14px;
+      font-size: 13.5px;
       line-height: 1.55;
       color: var(--muted);
-      margin-bottom: 22px;
-    }
-
-    .founder-pill {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--card-border);
-      border-radius: 14px;
-      padding: 12px 14px;
       margin-bottom: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      text-align: left;
-    }
-
-    .founder-info strong {
-      display: block;
-      font-size: 15px;
-      color: var(--text);
-    }
-
-    .founder-info span {
-      font-size: 12px;
-      color: var(--muted);
     }
 
     /* Action Buttons */
@@ -391,37 +424,38 @@
 <body>
 
   <main class="container">
-    <!-- TARJETA PRINCIPAL -->
+    <!-- TARJETA PRINCIPAL CON AVATAR 3D -->
     <section class="hero-card">
-      <div class="badge">⚡ APPS WEB QR PARA NEGOCIOS</div>
-      
-      <div class="logo-wrap">
-        <div class="logo-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
-            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
-            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
-            <path d="M14 14h3v3h-3z"/>
-            <path d="M18 18h3v3h-3z"/>
-            <path d="M14 20h2"/>
-            <path d="M20 14v2"/>
-          </svg>
+      <div class="top-bar">
+        <div class="logo-wrap">
+          <div class="logo-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+              <path d="M14 14h3v3h-3z"/>
+              <path d="M18 18h3v3h-3z"/>
+              <path d="M14 20h2"/>
+              <path d="M20 14v2"/>
+            </svg>
+          </div>
+          <span class="brand-name">Tap<span>Go</span></span>
         </div>
-        <h1 class="brand-name">Tap<span>Go</span></h1>
+        <span class="badge">⚡ APPS WEB QR</span>
       </div>
 
-      <p class="tagline">Toca y arranca.</p>
+      <div class="avatar-ring">
+        <img src="./avatar.jpg" alt="Fredy Cabezas - CEO TapGo" class="avatar-img" />
+        <span class="status-dot" title="Disponible"></span>
+      </div>
+
+      <h1 id="display-name" class="ceo-name">Fredy Cabezas</h1>
+      <p id="display-role" class="ceo-role">CEO & Fundador · TapGo Digital</p>
+      <div class="tagline">Toca y arranca.</div>
+
       <p class="bio">
         Digitalizamos tu negocio en pocos días con una App Web QR propia: pedidos y reservas sin filas, billetera prepagada y fidelización automática sin comisiones por venta.
       </p>
-
-      <div class="founder-pill">
-        <div class="founder-info">
-          <strong id="display-name">Fredy Cabezas</strong>
-          <span id="display-role">Fundador · Apps Web QR & Fidelización</span>
-        </div>
-        <span style="font-size: 12px; color: #10B981; font-weight: 700;">● +57 317 491 9539</span>
-      </div>
 
       <div class="btn-grid">
         <button class="btn btn-primary" onclick="downloadVCard()">
@@ -535,7 +569,7 @@
     const CONFIG = {
       nombreContacto: "Fredy Cabezas - TapGo",
       tuNombre: "Fredy Cabezas",
-      cargo: "Fundador · Apps Web QR & Fidelización",
+      cargo: "CEO & Fundador · TapGo Digital",
       telefonoIntl: "573174919539",
       mensajeWhatsApp: "Hola Fredy, escaneé tu tarjeta QR de TapGo y quiero información para crear la app de mi negocio.",
       urlDemoBarberia: "https://barber-mafia-demo.vercel.app",
