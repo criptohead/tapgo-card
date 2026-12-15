@@ -501,6 +501,17 @@
           <span class="demo-arrow">Abrir →</span>
         </a>
 
+        <a id="demo-hotel" href="https://criptohead.github.io/aurelia-boutique-hotel-demo/" target="_blank" class="demo-item">
+          <div class="demo-left">
+            <div class="demo-emoji">🏨</div>
+            <div class="demo-text">
+              <strong>Aurelia Boutique Hotel</strong>
+              <span>Reservas de habitaciones, check-in y caja</span>
+            </div>
+          </div>
+          <span class="demo-arrow">Abrir →</span>
+        </a>
+
         <a id="demo-food" href="https://naranja-truck.vercel.app" target="_blank" class="demo-item">
           <div class="demo-left">
             <div class="demo-emoji">🍊</div>
@@ -587,6 +598,7 @@
       mensajeWhatsApp: "Hola Fredy, escaneé tu tarjeta QR de TapGo y quiero información para crear la app de mi negocio.",
       urlDemoRestaurante: "https://sabor-urbano-app.vercel.app",
       urlDemoBarberia: "https://barber-mafia-demo.vercel.app",
+      urlDemoHotel: "https://criptohead.github.io/aurelia-boutique-hotel-demo/",
       urlDemoComidas: "https://naranja-truck.vercel.app"
     };
 
@@ -594,6 +606,7 @@
     document.getElementById("display-role").textContent = CONFIG.cargo;
     document.getElementById("demo-restaurante").href = CONFIG.urlDemoRestaurante;
     document.getElementById("demo-barber").href = CONFIG.urlDemoBarberia;
+    document.getElementById("demo-hotel").href = CONFIG.urlDemoHotel;
     document.getElementById("demo-food").href = CONFIG.urlDemoComidas;
     document.getElementById("whatsapp-btn").href = 
       `https://wa.me/${CONFIG.telefonoIntl}?text=${encodeURIComponent(CONFIG.mensajeWhatsApp)}`;
